@@ -1,0 +1,11 @@
+{
+  "tooltip": "Standby — left-click to launch, right-click to pick a scene",
+  "title": "Standby",
+  "subtitle": "Pick a starting scene",
+  "launch": "Launch Standby",
+  "scene0": "01 · Schematic",
+  "scene1": "02 · Orbital",
+  "scene2": "03 · Neural",
+  "scene3": "04 · Molecular",
+  "scene4": "05 · Signal"
+}

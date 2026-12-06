@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.tl-kls.standby",
+  "name": "Standby",
+  "version": "1.0.0",
+  "author": "TL-kls",
+  "license": "MIT",
+  "homepage": "https://github.com/TL-kls/omarchy-standby",
+  "description": "Holographic System Standby display with 5 side-scrolling 3D sci-fi visualizations and live, privacy-safe system & AI telemetry.",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Standby",
+    "description": "Launch the holographic System Standby display (left-click) or pick a starting scene (right-click).",
+    "category": "Desktop",
+    "aliases": [
+      "standby",
+      "screensaver"
+    ],
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
