@@ -57,8 +57,8 @@ By default, installing the plugin does **not** touch your dotfiles or screensave
 ```
 
 What the script does (safely and reversibly):
-* Writes a Standby-marked wrapper at `~/.local/bin/omarchy-launch-screensaver` (refuses to overwrite if an unrelated file already exists there).
-* Appends a marked `# >>> io.github.tl-kls.standby >>>` `PATH` block to `~/.bash_profile` and `~/.bashrc` (if `~/.local/bin` isn't already prepended) so Omarchy's idle service resolves the wrapper.
+* Writes a Standby launcher wrapper at `~/.local/bin/omarchy-launch-screensaver` and records its SHA-256 checksum in `~/.local/state/omarchy/standby-idle-hook.sha256` (refuses to overwrite if a custom or modified file already exists there).
+* Appends a marked `# >>> io.github.tl-kls.standby >>>` / `# <<< io.github.tl-kls.standby <<<` `PATH` block to `~/.bash_profile` and `~/.bashrc` (if `~/.local/bin` isn't already prepended) so Omarchy's idle service resolves the wrapper.
 
 To revert everything and restore Omarchy's default ASCII screensaver anytime:
 
@@ -66,7 +66,7 @@ To revert everything and restore Omarchy's default ASCII screensaver anytime:
 ~/.config/omarchy/plugins/io.github.tl-kls.standby/uninstall-idle-hook.sh
 ```
 
-`uninstall-idle-hook.sh` only deletes `~/.local/bin/omarchy-launch-screensaver` if it is still the file managed by Standby, and cleanly removes the marked `PATH` block from `~/.bash_profile` and `~/.bashrc`.
+`uninstall-idle-hook.sh` verifies the launcher's exact SHA-256 checksum / generated content before deleting it (preserving any locally edited launcher) and only rewrites `~/.bash_profile` / `~/.bashrc` when a complete matching pair of opening and closing markers is present.
 
 ## Removal
 
