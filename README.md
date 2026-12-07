@@ -56,11 +56,17 @@ By default, installing the plugin does **not** touch your dotfiles or screensave
 ~/.config/omarchy/plugins/io.github.tl-kls.standby/install-idle-hook.sh
 ```
 
-To restore Omarchy's default ASCII screensaver anytime:
+What the script does (safely and reversibly):
+* Writes a Standby-marked wrapper at `~/.local/bin/omarchy-launch-screensaver` (refuses to overwrite if an unrelated file already exists there).
+* Appends a marked `# >>> io.github.tl-kls.standby >>>` `PATH` block to `~/.bash_profile` and `~/.bashrc` (if `~/.local/bin` isn't already prepended) so Omarchy's idle service resolves the wrapper.
+
+To revert everything and restore Omarchy's default ASCII screensaver anytime:
 
 ```bash
 ~/.config/omarchy/plugins/io.github.tl-kls.standby/uninstall-idle-hook.sh
 ```
+
+`uninstall-idle-hook.sh` only deletes `~/.local/bin/omarchy-launch-screensaver` if it is still the file managed by Standby, and cleanly removes the marked `PATH` block from `~/.bash_profile` and `~/.bashrc`.
 
 ## Removal
 

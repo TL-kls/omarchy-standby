@@ -30,10 +30,19 @@ ShellRoot {
   property int codexWk: -1
   property string osVersion: "Omarchy"
 
-  // Live 12-hour clock + full date
-  property string clockMain: Qt.formatTime(new Date(), "h:mm")
+  // Live 12-hour clock + full date (explicit 1-12 conversion; Qt "h:mm" without AP is 24h)
+  function formatClock12(now) {
+    var h = now.getHours() % 12
+    if (h === 0) h = 12
+    var m = String(now.getMinutes()).padStart(2, "0")
+    return h + ":" + m
+  }
+  function formatAp(now) {
+    return now.getHours() >= 12 ? "PM" : "AM"
+  }
+  property string clockMain: formatClock12(new Date())
   property string clockSec: Qt.formatTime(new Date(), "ss")
-  property string clockAp: Qt.formatTime(new Date(), "AP")
+  property string clockAp: formatAp(new Date())
   property string clockDay: Qt.formatDate(new Date(), "dddd").toUpperCase()
   property string clockDate: Qt.formatDate(new Date(), "MMMM dd, yyyy").toUpperCase()
 
@@ -100,9 +109,9 @@ ShellRoot {
     repeat: true
     onTriggered: {
       var now = new Date()
-      root.clockMain = Qt.formatTime(now, "h:mm")
+      root.clockMain = root.formatClock12(now)
       root.clockSec = Qt.formatTime(now, "ss")
-      root.clockAp = Qt.formatTime(now, "AP")
+      root.clockAp = root.formatAp(now)
       root.clockDay = Qt.formatDate(now, "dddd").toUpperCase()
       root.clockDate = Qt.formatDate(now, "MMMM dd, yyyy").toUpperCase()
     }
